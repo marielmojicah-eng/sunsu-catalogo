@@ -355,6 +355,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ficha-gar li{display:flex;gap:10px;align-items:flex-start}
 .ficha-gar svg{width:20px;height:20px;color:var(--coral);flex:none}
 
+
+/* Portada orientada a compra; imágenes reales del catálogo. */
+.hero-compra .slide-in{padding-top:8px;padding-bottom:54px}
+.hero-compra .slide-txt{padding-top:22px}
+.hero-productos{display:flex;align-items:flex-end;justify-content:center;gap:2px;min-width:0;padding:8px 0 10px}
+.hero-producto{display:block;flex:1;min-width:0;max-width:210px}
+.hero-producto img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;border-radius:12px}
+.hero-producto.hp-2{flex:1.17;max-width:240px}
+.hero-secundario{display:block;margin-top:14px;font-size:13px;font-weight:600;color:var(--tinta);text-decoration:underline;text-underline-offset:4px}
+.hero-dos .hero-producto{max-width:240px}
+.hero-compra .slide-precio b{font-size:21px}
+#favoritos{scroll-margin-top:105px}
+@media(min-width:760px){.hero-compra .slide-in{padding-top:25px;padding-bottom:54px}.hero-compra .slide-txt{padding-top:0}.hero-productos{gap:0}.hero-secundario{margin-top:18px}}
+@media(max-width:759px){.hero-compra{min-height:500px}.hero-compra .slide-in{gap:12px;padding-bottom:48px}.hero-compra h2{font-size:clamp(35px,10vw,50px)}.hero-compra .slide-productos{min-height:0}.hero-productos{padding-bottom:0}.hero-producto{max-width:118px}.hero-producto.hp-2{max-width:139px}.hero-dos .hero-producto{max-width:154px}.hero-compra .slide-txt p:not(.slide-ante){font-size:15px;margin-top:10px}.hero-compra .boton{margin-top:14px}.hero-compra .slide-ante{margin:0 0 9px}}
+
 /* Aviso al agregar */
 .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:70;background:var(--tinta);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .3s;white-space:nowrap}
 .toast.ver{opacity:1;transform:translate(-50%,0)}
@@ -406,26 +421,35 @@ button{font:inherit;color:inherit;cursor:pointer}
 <main id="inicio">
   <section class="banner" aria-roledescription="carrusel" aria-label="Destacados">
     <div class="slides" id="slides">
-      <div class="slide con-foto" style="background:#EBD6CD">
-        <img class="slide-fondo" src="img/banner-kits.webp?v=2" alt="Productos de los kits de SUNSU SKIN" width="1672" height="941">
+      <div class="slide hero-compra" style="background:#F4EDE4">
         <div class="env slide-in">
           <div class="slide-txt">
-            <p class="slide-ante">Kits con booster</p>
-            <h2>Tu rutina coreana, <em>en un kit.</em></h2>
-            <p>Limpieza, sérum, crema, protector y el booster medicube, armados según lo que quieres mejorar.</p>
-            <a class="boton" href="#kits">Ver los kits</a>
+            <p class="slide-ante">Skincare coreano original</p>
+            <h2>En Caracas, <em>pagas al recibir.</em></h2>
+            <p>Productos sellados de fábrica. Te mostramos el lote y vencimiento si lo solicitas. Delivery $3 en Caracas, gratis desde $100.</p>
+            <a class="boton" href="#favoritos">Ver productos destacados</a>
+            <a class="hero-secundario" href="#originales">Cómo comprobar que son originales</a>
+          </div>
+          <div class="hero-productos" aria-label="Sérum y bruma PDRN Anua, y crema Dr. Althea 345">
+            <a href="#althea" class="hero-producto hp-1"><img src="img/althea.jpg" alt="Dr. Althea 345 Relief Cream" width="600" height="600"></a>
+            <a href="#anua-serum" class="hero-producto hp-2"><img src="img/anua-serum.jpg" alt="Anua PDRN Capsule 100 Serum" width="600" height="600"></a>
+            <a href="#anua-bruma" class="hero-producto hp-3"><img src="img/anua-bruma.jpg" alt="Anua PDRN Capsule Mist" width="600" height="600"></a>
           </div>
         </div>
       </div>
-      <div class="slide con-foto" style="background:#FAE8E9">
-        <img class="slide-fondo" src="img/banner-booster.webp" alt="medicube AGE-R Booster Pro Mini" width="1672" height="941" loading="lazy">
+      <div class="slide hero-compra" style="background:#EAF1E9">
         <div class="env slide-in">
           <div class="slide-txt">
-            <p class="slide-ante">medicube</p>
-            <h2>El booster coreano, <em>en tu casa.</em></h2>
-            <p>AGE-R Booster Pro Mini: ayuda a que tu sérum y tu crema rindan más.</p>
-            <span class="slide-precio"><b>$120</b> · pagas al recibir en Caracas</span><br>
-            <a class="boton" href="#medicube">Ver el booster</a>
+            <p class="slide-ante">Anua · PDRN + ácido hialurónico</p>
+            <h2>El glow empieza <em>con hidratación.</em></h2>
+            <p>El sérum y la bruma Anua son dos opciones para incorporar hidratación a tu rutina. Elige uno o combina ambos.</p>
+            <span class="slide-precio">Sérum <b>$30</b> · Bruma <b>$36</b></span><br>
+            <a class="boton" href="#anua-serum">Ver sérum</a>
+            <a class="hero-secundario" href="#anua-bruma">Ver bruma $36</a>
+          </div>
+          <div class="hero-productos hero-dos">
+            <a href="#anua-serum" class="hero-producto"><img src="img/anua-serum.jpg" alt="Anua PDRN Serum 30 ml" width="600" height="600" loading="lazy"></a>
+            <a href="#anua-bruma" class="hero-producto"><img src="img/anua-bruma.jpg" alt="Anua PDRN Mist 100 ml" width="600" height="600" loading="lazy"></a>
           </div>
         </div>
       </div>
@@ -436,7 +460,7 @@ button{font:inherit;color:inherit;cursor:pointer}
             <p class="slide-ante">Compra sin miedo</p>
             <h2>100% originales, <em>de Corea.</em></h2>
             <p>Comprados en tiendas coreanas autorizadas y sellados de fábrica. Te enseñamos a comprobarlo.</p>
-            <a class="boton" href="#originales">Cómo saber si es original</a>
+            <a class="boton" href="#originales">Cómo comprobarlo</a>
           </div>
         </div>
       </div>
@@ -458,17 +482,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 
   <section class="sec env" aria-labelledby="t-fav">
     <div class="sec-cab">
-      <h2 id="t-fav">Nuestros favoritos</h2>
+      <h2 id="t-fav">Compra tus favoritos</h2>
       <a class="ver-todo" href="#tienda" data-filtro="todo">Ver todo <i>&rsaquo;</i></a>
     </div>
     <div class="carrusel" id="favoritos"></div>
-  </section>
-
-  <section class="sec env" id="kits" aria-labelledby="t-kits">
-    <div class="sec-cab">
-      <div><h2 id="t-kits">Tu rutina, <em>en un kit.</em></h2><p>Todo lo que necesitas en un solo pedido, con el booster medicube incluido y delivery gratis en Caracas.</p></div>
-    </div>
-    <div class="kits" id="lista-kits"></div>
   </section>
 
   <section class="sec env" aria-labelledby="t-cats">
@@ -483,6 +500,13 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="filtros" id="filtros" role="tablist" aria-label="Filtrar productos"></div>
     <div class="rejilla" id="rejilla"></div>
     <p class="vacio" id="vacio" hidden></p>
+  </section>
+
+  <section class="sec env" id="kits" aria-labelledby="t-kits">
+    <div class="sec-cab">
+      <div><h2 id="t-kits">Tu rutina, <em>en un kit.</em></h2><p>Consulta la disponibilidad de los kits con booster antes de pedir. También puedes armar una rutina con los productos individuales.</p></div>
+    </div>
+    <div class="kits" id="lista-kits"></div>
   </section>
 
   <div class="frase" aria-hidden="true">
@@ -595,7 +619,7 @@ var PASOS = [
   {id:"protege", t:"Protectores", d:"El paso que no se salta, ni con el cielo nublado."}
 ];
 var CAT_IMG = {limpia:"img/anua-aceite.jpg", prepara:"img/anua-bruma.jpg", trata:"img/anua-serum.jpg", potencia:"img/medicube.jpg", hidrata:"img/medicube-crema.jpg", protege:"img/skin1004-sol.jpg"};
-var FAVORITOS = ["medicube","althea","anua-serum","medicube-crema","anua-txa","electro","skin1004-sol","anua-aceite"];
+var FAVORITOS = ["anua-serum","anua-bruma","althea","medicube-crema","anua-txa","skin1004-sol","anua-mascarilla","anua-aceite"];
 var ESTILO_MARCA = {"Anua":"m1","medicube":"m2","COSRX":"m3","Dr. Althea":"m4","SKIN1004":"m5","Purito":"m2","Beauty of Joseon":"m4","MEDIPEEL":"m3","SKINTIFIC":"m3","Holika Holika":"m1","APLB":"m3"};
 
 var ANUA = ["Aceite limpiador","Espuma limpiadora","Sérum PDRN","Bruma PDRN","Crema Dr. Althea 345","Mascarilla"];
