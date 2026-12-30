@@ -356,50 +356,76 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ficha-gar svg{width:20px;height:20px;color:var(--coral);flex:none}
 
 
-/* SUNSU editorial campaign banners · photographs, mobile-first composition */
-.banner{margin:0;background:var(--crema)}
-.banner .slides{align-items:stretch}
-.banner .slide.editorial{display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:stretch;min-height:0;overflow:hidden;flex:0 0 100%;background:#F4EDE4}
-.editorial .campaign-photo{min-height:0;display:block;position:relative;overflow:hidden;aspect-ratio:1.46;background:#EDE0D4;isolation:isolate}
-.editorial .campaign-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 48%}
-.editorial .campaign-text{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:30px 25px 55px;position:relative}
-.editorial .campaign-text .slide-ante{font-size:10px;letter-spacing:.22em;color:#6C5248;font-weight:700;margin:0 0 12px}
-.editorial h2{font-size:clamp(39px,10vw,64px);font-weight:600;line-height:0.98;letter-spacing:-.055em;color:#392B25;text-wrap:balance;max-width:12ch}
-.editorial h2 em{font-size:1.07em;letter-spacing:-.04em;color:#B86D5B;font-family:var(--serif);font-weight:500}
-.editorial p{font-size:15px;line-height:1.55;color:#55453D;margin:16px 0 0;max-width:36ch}
-.editorial .campaign-actions{display:flex;align-items:flex-start;flex-wrap:wrap;gap:10px 18px;margin-top:20px}
-.editorial .boton{background:#392B25;color:white;border-radius:4px;font-weight:600;letter-spacing:.02em;padding:14px 22px;margin:0}
-.editorial .campaign-link{font-size:13px;font-weight:600;color:#5A4037;text-decoration:underline;text-underline-offset:5px;align-self:center}
-.editorial .campaign-price{font-size:13px;font-weight:500;line-height:1.4;margin-top:14px;color:#55453D}
-.editorial .campaign-price b{font-size:18px;color:#342A25;font-weight:700}
-.editorial .campaign-kicker{display:flex;gap:8px;align-items:center;font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;color:#79635A;margin-top:18px}
-.editorial .campaign-kicker:before{content:'';width:25px;border-top:1px solid #B87C68}
-.editorial.hydration{background:#E5EFEB!important}
-.editorial.hydration .campaign-text .slide-ante,.editorial.hydration .campaign-kicker{color:#446C67}
-.editorial.hydration .campaign-photo{background:#C4DAD6}
-.editorial.hydration h2 em{color:#30786F}
-.editorial.hydration .campaign-link{color:#365E59}
-.banner .puntos{left:25px;bottom:22px;transform:none}
-.banner .banner-nav{bottom:12px;right:16px}
-.banner .banner-nav button{width:38px;height:38px;background:#FFFDF9;color:#392B25;box-shadow:0 2px 10px #352C2218;border:1px solid #DFD8CD}
-@media(min-width:760px){
- .banner{margin:0 0 0}
- .banner .slide.editorial{grid-template-columns:1.18fr .82fr;grid-template-rows:1fr;min-height:clamp(440px,43vw,590px)}
- .editorial .campaign-photo{aspect-ratio:auto;min-height:100%}
- .editorial .campaign-text{padding:42px clamp(38px,5vw,86px) 62px 46px}
- .editorial h2{font-size:clamp(49px,5.6vw,81px)}
- .editorial p{font-size:17px}
- .editorial .campaign-text .slide-ante{font-size:11px;margin-bottom:18px}
- .editorial .campaign-actions{margin-top:26px}
- .editorial .campaign-kicker{margin-top:24px}
- .editorial.hydration{grid-template-columns:.82fr 1.18fr!important}
- .editorial.hydration .campaign-photo{grid-column:2;grid-row:1}
- .editorial.hydration .campaign-text{grid-column:1;grid-row:1;padding:42px 40px 60px clamp(38px,6vw,96px)}
- .banner .puntos{bottom:22px;left:22px;background:#fff9;padding:9px 12px;border-radius:999px}
- .banner:has(.hydration) .banner-nav{right:22px;bottom:19px}
+/* SUNSU campaign shopfront · all three stories visible, not a rotating carousel */
+.banner{padding:0 22px;margin:18px auto 0;max-width:1600px;overflow:visible}
+.banner .slides{display:block;transform:none!important;transition:none}
+.banner .slide.lookbook{display:block;min-height:0;overflow:visible}
+.lookbook-grid{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(0,1fr);gap:14px;min-height:0}
+.look-main{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:clamp(480px,43vw,620px);overflow:hidden;border-radius:20px;background:#F2DCD0;isolation:isolate}
+.look-main-media{position:absolute;inset:0;z-index:-1}
+.look-main-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center center}
+.look-main-copy{width:51%;padding:32px 12px 34px clamp(24px,3.1vw,58px);position:relative}
+.look-collection{display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.19em;color:#644238;font-weight:700;text-transform:uppercase;margin:0 0 19px!important}
+.look-collection:before{content:'';width:25px;height:1px;background:#B96E5D}
+.look-main h2{font-family:var(--sans);font-size:clamp(53px,6.6vw,111px);font-weight:700;line-height:.89;letter-spacing:-.075em;color:#382A24;margin:0;text-wrap:balance}
+.look-main h2 em{display:block;font-family:var(--serif);font-size:.9em;line-height:1.07;font-weight:500;letter-spacing:-.055em;color:#A95243}
+.look-main .look-body{max-width:25ch;color:#513C34;font-size:clamp(14px,1.4vw,18px);line-height:1.5;margin:22px 0 0}
+.look-main .look-cta{display:inline-flex;align-items:center;gap:25px;color:#fff;background:#342723;border-radius:5px;text-decoration:none;padding:13px 15px;font-size:13px;font-weight:700;letter-spacing:.025em;margin-top:23px}
+.look-main .look-cta i{font-size:20px;line-height:1;font-style:normal}
+.look-trust{display:block;font-size:11px;font-weight:600;letter-spacing:.035em;color:#6B4D43;margin-top:15px}
+.look-edit{display:grid;grid-template-rows:1fr 1fr;gap:14px;min-width:0}
+.look-card{position:relative;display:grid;grid-template-columns:46% 54%;min-width:0;overflow:hidden;border-radius:20px;min-height:0;background:#DCEDE6;color:#32493F}
+.look-card.copy-345{background:#F1E2DA;color:#513B34}
+.look-card-photo{width:100%;height:100%;min-width:0;overflow:hidden;display:block;grid-column:2;grid-row:1}
+.look-card-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .4s ease}
+.look-card:hover .look-card-photo img{transform:scale(1.04)}
+.look-card.copy-345 .look-card-photo img{object-position:77% center}
+.look-card-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:20px 7px 20px 20px;grid-column:1;grid-row:1;z-index:1;min-width:0}
+.look-card .look-note{font-size:9px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;margin:0 0 13px;color:inherit}
+.look-card h3{font-family:var(--sans);font-size:clamp(24px,2.7vw,41px);line-height:1.02;font-weight:650;letter-spacing:-.047em;color:inherit;margin:0}
+.look-card h3 em{font-style:italic;font-family:var(--serif);font-weight:500;letter-spacing:-.035em}
+.look-card .look-mini-price{margin-top:13px;font-size:13px;color:inherit;font-weight:500}
+.look-card .look-mini-price b{font-weight:700}
+.look-card .look-card-link{display:inline-flex;gap:8px;align-items:center;margin-top:14px;text-decoration:underline;text-underline-offset:5px;font-size:12px;color:inherit;font-weight:700}
+.look-card .look-card-link i{font-size:15px;font-style:normal}
+.look-card .look-card-link.secondary{margin-top:9px;text-decoration:none;font-weight:500}
+.look-main .look-cta:hover{background:#A95243}
+.lookbook a:focus-visible{outline:2px solid #AA5B48;outline-offset:4px}
+.garantias{border-bottom:0}
+.garantias-in{gap:13px;padding:19px 0}
+.garantia{align-items:center;background:#FBF8F4;border:1px solid #EEE2D8;border-radius:12px;padding:17px 20px}
+.garantia svg{width:27px;height:27px}
+#t-fav{font-size:clamp(30px,4vw,49px);font-weight:600;letter-spacing:-.04em}
+#t-fav:before{content:'LA EDICIÓN SUNSU';display:block;font-size:10px;font-weight:700;letter-spacing:.2em;color:#A95243;margin-bottom:9px}
+@media(min-width:1400px){.banner{padding:0 35px}.lookbook-grid{gap:18px}.look-edit{gap:18px}.look-card-copy{padding-left:30px}}
+@media(min-width:760px) and (max-width:1000px){.banner{padding:0 14px}.lookbook-grid{grid-template-columns:1.55fr 1fr;gap:10px}.look-main{min-height:460px}.look-main-copy{padding-left:23px;width:54%}.look-main h2{font-size:clamp(46px,6.1vw,68px)}.look-card-copy{padding-left:12px}.look-card h3{font-size:clamp(22px,2.7vw,28px)}.look-edit{gap:10px}.look-card{border-radius:14px}}
+@media(max-width:759px){
+ .banner{padding:0 12px;margin-top:10px}
+ .lookbook-grid{display:grid;grid-template-columns:1fr;gap:11px}
+ .look-main{display:flex;flex-direction:column;min-height:0;border-radius:16px}
+ .look-main-media{position:static;order:0;aspect-ratio:1.36;overflow:hidden}
+ .look-main-media img{object-position:89% center}
+ .look-main-copy{order:1;width:100%;padding:25px 22px 27px;background:#F7E5DA;z-index:1}
+ .look-main h2{font-size:clamp(46px,12vw,68px);max-width:100%;line-height:.9}
+ .look-main h2 em{display:inline;font-size:1em}
+ .look-main .look-body{font-size:15px;margin-top:15px;max-width:36ch}
+ .look-collection{margin-bottom:14px!important}
+ .look-main .look-cta{margin-top:17px}
+ .look-trust{margin-top:11px}
+ .look-edit{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:10px}
+ .look-card{display:flex;flex-direction:column;border-radius:13px}
+ .look-card-photo{height:auto;aspect-ratio:1.09;order:0}
+ .look-card-copy{order:1;padding:12px 11px 15px;min-height:164px;justify-content:flex-start;flex:1}
+ .look-card .look-note{font-size:8px;letter-spacing:.11em;margin:0 0 9px}
+ .look-card h3{font-size:clamp(22px,6vw,31px);line-height:1.0}
+ .look-card .look-mini-price{font-size:11px;margin-top:8px}
+ .look-card .look-card-link{font-size:11px;line-height:1.2;margin-top:12px}
+ .look-card .look-card-link.secondary{margin-top:8px}
+ .garantias-in{grid-template-columns:1fr;gap:7px;padding:14px 0}
+ .garantia{padding:11px 14px}
+ .garantia b{font-size:13px}.garantia span{font-size:12px}
 }
-@media(max-width:360px){.editorial h2{font-size:35px}.editorial .campaign-text{padding:25px 20px 52px}.editorial .campaign-photo{aspect-ratio:1.52}.editorial p{font-size:14px}.editorial .campaign-actions{gap:8px 12px}.editorial .boton{padding:13px 18px}}
-@media(prefers-reduced-motion:reduce){.banner .slides{transition:none}}
+@media(prefers-reduced-motion:reduce){.look-card-photo img{transition:none}}
 
 
 /* Aviso al agregar */
@@ -451,33 +477,32 @@ button{font:inherit;color:inherit;cursor:pointer}
 </header>
 
 <main id="inicio">
-  <section class="banner" aria-roledescription="carrusel" aria-label="Destacados">
+  <section class="banner" aria-label="Descubre SUNSU SKIN">
     <div class="slides" id="slides">
-      <div class="slide editorial">
-        <div class="campaign-photo"><img src="sunsu-editorial-ritual.webp" alt="Retrato editorial de cuidado de la piel con luz natural" width="1536" height="1024" fetchpriority="high"></div>
-        <div class="campaign-text">
-          <p class="slide-ante">SUNSU SKIN · K-BEAUTY ORIGINAL</p>
-          <h2>Tu piel. <em>Tu ritual.</em></h2>
-          <p>El skincare coreano que hace de tu rutina un momento para ti. Productos originales, sellados de fábrica.</p>
-          <div class="campaign-actions"><a class="boton" href="#favoritos">Descubre tus favoritos</a><a class="campaign-link" href="#originales">Compra con confianza</a></div>
-          <span class="campaign-kicker">En Caracas, pagas al recibir</span>
+      <div class="slide lookbook">
+        <div class="lookbook-grid">
+          <article class="look-main">
+            <div class="look-main-media"><img src="sunsu-wow-campaign.webp" alt="Editorial de skincare: modelo con el sérum Anua PDRN" width="1536" height="1024" fetchpriority="high"></div>
+            <div class="look-main-copy">
+              <p class="look-collection">SUNSU · K-BEAUTY ORIGINAL</p>
+              <h2>Tu piel.<em>Tu glow.</em></h2>
+              <p class="look-body">El skincare coreano original que estabas buscando.</p>
+              <a class="look-cta" href="#favoritos">Descubre la colección <i aria-hidden="true">→</i></a>
+              <span class="look-trust">En Caracas, pagas al recibir.</span>
+            </div>
+          </article>
+          <div class="look-edit">
+            <article class="look-card">
+              <a class="look-card-photo" href="#anua-serum" aria-label="Ver sérum Anua PDRN"><img src="sunsu-editorial-pdrn.webp" alt="Sérum y bruma Anua PDRN" width="1536" height="1024"></a>
+              <div class="look-card-copy"><p class="look-note">ANUA · PDRN</p><h3>Glow en <em>dos pasos.</em></h3><span class="look-mini-price">Sérum <b>$30</b> · Bruma <b>$36</b></span><a class="look-card-link" href="#anua-serum">Comprar sérum <i aria-hidden="true">↗</i></a><a class="look-card-link secondary" href="#anua-bruma">Ver bruma</a></div>
+            </article>
+            <article class="look-card copy-345">
+              <a class="look-card-photo" href="#althea" aria-label="Ver Dr. Althea 345"><img src="sunsu-wow-345.webp" alt="Dr. Althea 345 Relief Cream" width="1536" height="1024"></a>
+              <div class="look-card-copy"><p class="look-note">DR. ALTHEA</p><h3>Calma en <em>tu rutina.</em></h3><span class="look-mini-price">345 Relief Cream <b>$36</b></span><a class="look-card-link" href="#althea">Descubre 345 <i aria-hidden="true">↗</i></a></div>
+            </article>
+          </div>
         </div>
       </div>
-      <div class="slide editorial hydration">
-        <div class="campaign-photo"><img src="sunsu-editorial-pdrn.webp" alt="Anua PDRN Capsule Serum y Capsule Mist, presentación editorial" width="1536" height="1024" loading="lazy"></div>
-        <div class="campaign-text">
-          <p class="slide-ante">ANUA · PDRN + HYALURON</p>
-          <h2>El glow <em>empieza aquí.</em></h2>
-          <p>Dos favoritos coreanos para darle a tu rutina un toque extra de hidratación.</p>
-          <span class="campaign-price">Sérum <b>$30</b> &nbsp;·&nbsp; Bruma <b>$36</b></span>
-          <div class="campaign-actions"><a class="boton" href="#anua-serum">Comprar sérum</a><a class="campaign-link" href="#anua-bruma">Ver bruma</a></div>
-        </div>
-      </div>
-    </div>
-    <div class="puntos" id="puntos"></div>
-    <div class="banner-nav">
-      <button id="ant" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button id="sig" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </section>
 
@@ -948,6 +973,7 @@ if(RESENAS.length){
 /* Banner */
 (function(){
   var cont = $("slides"), n = cont.children.length, i = 0, timer;
+  if(n<2) return; // static lookbook: no autoplay or carousel controls
   var pts = $("puntos");
   pts.innerHTML = Array.apply(null,{length:n}).map(function(_,k){ return '<button type="button" aria-label="Ir al destacado '+(k+1)+'"></button>'; }).join("");
   function ir(k){ i=(k+n)%n; cont.style.transform="translateX(-"+(i*100)+"%)"; [].forEach.call(pts.children,function(b,j){ b.classList.toggle("activo",j===i); }); reiniciar(); }
