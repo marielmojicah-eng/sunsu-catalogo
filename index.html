@@ -356,19 +356,51 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ficha-gar svg{width:20px;height:20px;color:var(--coral);flex:none}
 
 
-/* Portada orientada a compra; imágenes reales del catálogo. */
-.hero-compra .slide-in{padding-top:8px;padding-bottom:54px}
-.hero-compra .slide-txt{padding-top:22px}
-.hero-productos{display:flex;align-items:flex-end;justify-content:center;gap:2px;min-width:0;padding:8px 0 10px}
-.hero-producto{display:block;flex:1;min-width:0;max-width:210px}
-.hero-producto img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;border-radius:12px}
-.hero-producto.hp-2{flex:1.17;max-width:240px}
-.hero-secundario{display:block;margin-top:14px;font-size:13px;font-weight:600;color:var(--tinta);text-decoration:underline;text-underline-offset:4px}
-.hero-dos .hero-producto{max-width:240px}
-.hero-compra .slide-precio b{font-size:21px}
-#favoritos{scroll-margin-top:105px}
-@media(min-width:760px){.hero-compra .slide-in{padding-top:25px;padding-bottom:54px}.hero-compra .slide-txt{padding-top:0}.hero-productos{gap:0}.hero-secundario{margin-top:18px}}
-@media(max-width:759px){.hero-compra{min-height:500px}.hero-compra .slide-in{gap:12px;padding-bottom:48px}.hero-compra h2{font-size:clamp(35px,10vw,50px)}.hero-compra .slide-productos{min-height:0}.hero-productos{padding-bottom:0}.hero-producto{max-width:118px}.hero-producto.hp-2{max-width:139px}.hero-dos .hero-producto{max-width:154px}.hero-compra .slide-txt p:not(.slide-ante){font-size:15px;margin-top:10px}.hero-compra .boton{margin-top:14px}.hero-compra .slide-ante{margin:0 0 9px}}
+/* SUNSU editorial campaign banners · photographs, mobile-first composition */
+.banner{margin:0;background:var(--crema)}
+.banner .slides{align-items:stretch}
+.banner .slide.editorial{display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:stretch;min-height:0;overflow:hidden;flex:0 0 100%;background:#F4EDE4}
+.editorial .campaign-photo{min-height:0;display:block;position:relative;overflow:hidden;aspect-ratio:1.46;background:#EDE0D4;isolation:isolate}
+.editorial .campaign-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 48%}
+.editorial .campaign-text{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:30px 25px 55px;position:relative}
+.editorial .campaign-text .slide-ante{font-size:10px;letter-spacing:.22em;color:#6C5248;font-weight:700;margin:0 0 12px}
+.editorial h2{font-size:clamp(39px,10vw,64px);font-weight:600;line-height:0.98;letter-spacing:-.055em;color:#392B25;text-wrap:balance;max-width:12ch}
+.editorial h2 em{font-size:1.07em;letter-spacing:-.04em;color:#B86D5B;font-family:var(--serif);font-weight:500}
+.editorial p{font-size:15px;line-height:1.55;color:#55453D;margin:16px 0 0;max-width:36ch}
+.editorial .campaign-actions{display:flex;align-items:flex-start;flex-wrap:wrap;gap:10px 18px;margin-top:20px}
+.editorial .boton{background:#392B25;color:white;border-radius:4px;font-weight:600;letter-spacing:.02em;padding:14px 22px;margin:0}
+.editorial .campaign-link{font-size:13px;font-weight:600;color:#5A4037;text-decoration:underline;text-underline-offset:5px;align-self:center}
+.editorial .campaign-price{font-size:13px;font-weight:500;line-height:1.4;margin-top:14px;color:#55453D}
+.editorial .campaign-price b{font-size:18px;color:#342A25;font-weight:700}
+.editorial .campaign-kicker{display:flex;gap:8px;align-items:center;font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;color:#79635A;margin-top:18px}
+.editorial .campaign-kicker:before{content:'';width:25px;border-top:1px solid #B87C68}
+.editorial.hydration{background:#E5EFEB!important}
+.editorial.hydration .campaign-text .slide-ante,.editorial.hydration .campaign-kicker{color:#446C67}
+.editorial.hydration .campaign-photo{background:#C4DAD6}
+.editorial.hydration h2 em{color:#30786F}
+.editorial.hydration .campaign-link{color:#365E59}
+.banner .puntos{left:25px;bottom:22px;transform:none}
+.banner .banner-nav{bottom:12px;right:16px}
+.banner .banner-nav button{width:38px;height:38px;background:#FFFDF9;color:#392B25;box-shadow:0 2px 10px #352C2218;border:1px solid #DFD8CD}
+@media(min-width:760px){
+ .banner{margin:0 0 0}
+ .banner .slide.editorial{grid-template-columns:1.18fr .82fr;grid-template-rows:1fr;min-height:clamp(440px,43vw,590px)}
+ .editorial .campaign-photo{aspect-ratio:auto;min-height:100%}
+ .editorial .campaign-text{padding:42px clamp(38px,5vw,86px) 62px 46px}
+ .editorial h2{font-size:clamp(49px,5.6vw,81px)}
+ .editorial p{font-size:17px}
+ .editorial .campaign-text .slide-ante{font-size:11px;margin-bottom:18px}
+ .editorial .campaign-actions{margin-top:26px}
+ .editorial .campaign-kicker{margin-top:24px}
+ .editorial.hydration{grid-template-columns:.82fr 1.18fr!important}
+ .editorial.hydration .campaign-photo{grid-column:2;grid-row:1}
+ .editorial.hydration .campaign-text{grid-column:1;grid-row:1;padding:42px 40px 60px clamp(38px,6vw,96px)}
+ .banner .puntos{bottom:22px;left:22px;background:#fff9;padding:9px 12px;border-radius:999px}
+ .banner:has(.hydration) .banner-nav{right:22px;bottom:19px}
+}
+@media(max-width:360px){.editorial h2{font-size:35px}.editorial .campaign-text{padding:25px 20px 52px}.editorial .campaign-photo{aspect-ratio:1.52}.editorial p{font-size:14px}.editorial .campaign-actions{gap:8px 12px}.editorial .boton{padding:13px 18px}}
+@media(prefers-reduced-motion:reduce){.banner .slides{transition:none}}
+
 
 /* Aviso al agregar */
 .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:70;background:var(--tinta);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .3s;white-space:nowrap}
@@ -421,47 +453,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 <main id="inicio">
   <section class="banner" aria-roledescription="carrusel" aria-label="Destacados">
     <div class="slides" id="slides">
-      <div class="slide hero-compra" style="background:#F4EDE4">
-        <div class="env slide-in">
-          <div class="slide-txt">
-            <p class="slide-ante">Skincare coreano original</p>
-            <h2>En Caracas, <em>pagas al recibir.</em></h2>
-            <p>Productos sellados de fábrica. Te mostramos el lote y vencimiento si lo solicitas. Delivery $3 en Caracas, gratis desde $100.</p>
-            <a class="boton" href="#favoritos">Ver productos destacados</a>
-            <a class="hero-secundario" href="#originales">Cómo comprobar que son originales</a>
-          </div>
-          <div class="hero-productos" aria-label="Sérum y bruma PDRN Anua, y crema Dr. Althea 345">
-            <a href="#althea" class="hero-producto hp-1"><img src="img/althea.jpg" alt="Dr. Althea 345 Relief Cream" width="600" height="600"></a>
-            <a href="#anua-serum" class="hero-producto hp-2"><img src="img/anua-serum.jpg" alt="Anua PDRN Capsule 100 Serum" width="600" height="600"></a>
-            <a href="#anua-bruma" class="hero-producto hp-3"><img src="img/anua-bruma.jpg" alt="Anua PDRN Capsule Mist" width="600" height="600"></a>
-          </div>
+      <div class="slide editorial">
+        <div class="campaign-photo"><img src="sunsu-editorial-ritual.webp" alt="Retrato editorial de cuidado de la piel con luz natural" width="1536" height="1024" fetchpriority="high"></div>
+        <div class="campaign-text">
+          <p class="slide-ante">SUNSU SKIN · K-BEAUTY ORIGINAL</p>
+          <h2>Tu piel. <em>Tu ritual.</em></h2>
+          <p>El skincare coreano que hace de tu rutina un momento para ti. Productos originales, sellados de fábrica.</p>
+          <div class="campaign-actions"><a class="boton" href="#favoritos">Descubre tus favoritos</a><a class="campaign-link" href="#originales">Compra con confianza</a></div>
+          <span class="campaign-kicker">En Caracas, pagas al recibir</span>
         </div>
       </div>
-      <div class="slide hero-compra" style="background:#EAF1E9">
-        <div class="env slide-in">
-          <div class="slide-txt">
-            <p class="slide-ante">Anua · PDRN + ácido hialurónico</p>
-            <h2>El glow empieza <em>con hidratación.</em></h2>
-            <p>El sérum y la bruma Anua son dos opciones para incorporar hidratación a tu rutina. Elige uno o combina ambos.</p>
-            <span class="slide-precio">Sérum <b>$30</b> · Bruma <b>$36</b></span><br>
-            <a class="boton" href="#anua-serum">Ver sérum</a>
-            <a class="hero-secundario" href="#anua-bruma">Ver bruma $36</a>
-          </div>
-          <div class="hero-productos hero-dos">
-            <a href="#anua-serum" class="hero-producto"><img src="img/anua-serum.jpg" alt="Anua PDRN Serum 30 ml" width="600" height="600" loading="lazy"></a>
-            <a href="#anua-bruma" class="hero-producto"><img src="img/anua-bruma.jpg" alt="Anua PDRN Mist 100 ml" width="600" height="600" loading="lazy"></a>
-          </div>
-        </div>
-      </div>
-      <div class="slide con-foto" style="background:#EEE4DB">
-        <img class="slide-fondo" src="img/banner-originales.webp?v=2" alt="Productos coreanos originales: SKIN1004, Anua, medicube, Dr. Althea y APLB" width="1672" height="941" loading="lazy">
-        <div class="env slide-in">
-          <div class="slide-txt">
-            <p class="slide-ante">Compra sin miedo</p>
-            <h2>100% originales, <em>de Corea.</em></h2>
-            <p>Comprados en tiendas coreanas autorizadas y sellados de fábrica. Te enseñamos a comprobarlo.</p>
-            <a class="boton" href="#originales">Cómo comprobarlo</a>
-          </div>
+      <div class="slide editorial hydration">
+        <div class="campaign-photo"><img src="sunsu-editorial-pdrn.webp" alt="Anua PDRN Capsule Serum y Capsule Mist, presentación editorial" width="1536" height="1024" loading="lazy"></div>
+        <div class="campaign-text">
+          <p class="slide-ante">ANUA · PDRN + HYALURON</p>
+          <h2>El glow <em>empieza aquí.</em></h2>
+          <p>Dos favoritos coreanos para darle a tu rutina un toque extra de hidratación.</p>
+          <span class="campaign-price">Sérum <b>$30</b> &nbsp;·&nbsp; Bruma <b>$36</b></span>
+          <div class="campaign-actions"><a class="boton" href="#anua-serum">Comprar sérum</a><a class="campaign-link" href="#anua-bruma">Ver bruma</a></div>
         </div>
       </div>
     </div>
